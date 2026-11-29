@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Góp heo">
+<title>Sổ góp heo</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐷</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+  /* Giấy vở ô ly, mực tím, lề đỏ */
+  :root {
+    --giay: #fcfdff;
+    --o-ly: #e4eaf8;
+    --o-ly-dam: #c3cfee;
+    --muc-tim: #35257f;
+    --le-do: #e0555f;
+    --heo-nhat: #ffe4e8;
+    --heo: #ef7d8f;
+    --heo-vien: #b83c54;
+    --xanh: #1f7a45;
+    --xanh-nen: #e2f6e8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: var(--muc-tim);
+    font: 20px/1.4 'Patrick Hand', system-ui, sans-serif;
+    background-color: var(--giay);
+    background-image:
+      linear-gradient(var(--o-ly-dam) 1px, transparent 1px),
+      linear-gradient(90deg, var(--o-ly-dam) 1px, transparent 1px),
+      linear-gradient(var(--o-ly) 1px, transparent 1px),
+      linear-gradient(90deg, var(--o-ly) 1px, transparent 1px);
+    background-size: 40px 40px, 40px 40px, 10px 10px, 10px 10px;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: calc(max(0px, 50% - 260px) + 20px);
+    width: 2px;
+    background: var(--le-do);
+  }
+  main { max-width: 520px; margin: 0 auto; padding: 16px 16px 40px 36px; }
+  h1 { margin: 0; font-size: 40px; font-weight: 400; line-height: 1.2; }
+  p { margin: 4px 0; }
+  .heo { display: block; width: 100%; max-width: 260px; margin: 8px auto; }
+  #level { transition: transform .5s ease; }
+  .tien { font-size: 32px; }
+  .huong-dan { margin: 20px 0 10px; }
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  @media (min-width: 480px) { .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  button { font-family: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+  .o {
+    min-height: 64px;
+    padding: 4px 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    border: 2px solid var(--muc-tim);
+    border-radius: 6px;
+    font-size: clamp(16px, 5vw, 20px);
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .o small { font-size: 14px; opacity: .7; }
+  .o.on { background: var(--xanh-nen); border-color: var(--xanh); color: var(--xanh); }
+  button:focus-visible, textarea:focus-visible { outline: 3px solid var(--le-do); outline-offset: 2px; }
+  label { display: block; margin: 24px 0 6px; font-size: 26px; }
+  textarea {
+    width: 100%;
+    padding: 0 10px;
+    font: inherit;
+    line-height: 30px;
+    color: inherit;
+    border: 2px solid var(--muc-tim);
+    border-radius: 6px;
+    background: #fff repeating-linear-gradient(transparent 0 29px, var(--o-ly-dam) 29px 30px);
+    background-attachment: local;
+    resize: vertical;
+  }
+  #reset {
+    margin: 16px 0;
+    padding: 8px 14px;
+    font-size: 18px;
+    background: #fff;
+    border: 2px dashed var(--le-do);
+    border-radius: 6px;
+  }
+  .nho { font-size: 16px; }
+  #warn { color: var(--heo-vien); }
+  @media (prefers-reduced-motion: reduce) { #level { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sổ góp heo</h1>
+  <p id="goal">Mục tiêu 400.000đ, mỗi ô 10.000đ.</p>
+
+  <svg class="heo" viewBox="0 0 220 164" role="img" aria-label="Heo đất đầy dần theo số tiền đã góp">
+    <defs><clipPath id="bung"><ellipse cx="104" cy="86" rx="78" ry="56"/></clipPath></defs>
+    <g fill="#ffe4e8" stroke="#b83c54" stroke-width="3" stroke-linejoin="round">
+      <rect x="54" y="128" width="24" height="30" rx="6"/>
+      <rect x="130" y="128" width="24" height="30" rx="6"/>
+      <ellipse cx="104" cy="86" rx="78" ry="56"/>
+    </g>
+    <g clip-path="url(#bung)">
+      <rect id="level" x="20" y="30" width="170" height="112" fill="#ef7d8f" style="transform: translateY(112px)"/>
+    </g>
+    <ellipse cx="104" cy="86" rx="78" ry="56" fill="none" stroke="#b83c54" stroke-width="3"/>
+    <g fill="#ffe4e8" stroke="#b83c54" stroke-width="3" stroke-linejoin="round">
+      <path d="M134 42 L158 16 L166 52 Z"/>
+      <rect x="170" y="70" width="34" height="36" rx="13"/>
+    </g>
+    <g fill="#b83c54">
+      <circle cx="150" cy="70" r="5"/>
+      <circle cx="193" cy="82" r="3"/>
+      <circle cx="193" cy="95" r="3"/>
+      <rect x="80" y="38" width="42" height="7" rx="3.5"/>
+    </g>
+    <path d="M27 78 C8 70 4 92 19 91 C29 90 24 77 14 84" fill="none" stroke="#b83c54" stroke-width="3" stroke-linecap="round"/>
+  </svg>
+
+  <div aria-live="polite">
+    <p class="tien">Đã góp <span id="saved">0đ</span></p>
+    <p id="left">Còn 400.000đ nữa</p>
+  </div>
+
+  <p class="huong-dan">Bỏ heo <span id="step">10k</span> thì bấm một ô. Bấm lại để bỏ dấu.</p>
+  <div class="grid" id="grid"></div>
+
+  <label for="note">Ghi chú</label>
+  <textarea id="note" rows="4" placeholder="Góp để làm gì, nhắc bản thân…"></textarea>
+
+  <button type="button" id="reset">Xoá hết dấu ✅</button>
+  <p class="nho">Dấu ✅ và ghi chú chỉ lưu trong trình duyệt trên máy này.</p>
+  <p class="nho" id="warn" hidden>Trình duyệt đang chặn lưu dữ liệu, tải lại trang sẽ mất dấu ✅.</p>
+</main>
+
+<script>
+  const GOAL = 400000;   // đổi mục tiêu ở đây
+  const STEP = 10000;    // mỗi ô bao nhiêu tiền
+  const KEY = 'so-gop-heo';
+  const total = GOAL / STEP;
+  const $ = id => document.getElementById(id);
+  const money = n => n.toLocaleString('vi-VN') + 'đ';
+  const k = n => (n / 1000).toLocaleString('vi-VN') + 'k';
+  $('goal').textContent = `Mục tiêu ${money(GOAL)}, mỗi ô ${money(STEP)}.`;
+  $('step').textContent = k(STEP);
+
+  let data = { ticks: {}, note: '' };
+  try {
+    const old = JSON.parse(localStorage.getItem(KEY));
+    if (old) data = { ticks: old.ticks || {}, note: old.note || '' };
+  } catch (e) {
+    $('warn').hidden = false;
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(data));
+    } catch (e) {
+      $('warn').hidden = false;
+    }
+  }
+
+  const cells = Array.from({ length: total }, (_, i) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'o';
+    button.append(document.createElement('span'), document.createElement('small'));
+    button.onclick = () => toggle(i);
+    $('grid').append(button);
+    return button;
+  });
+
+  function toggle(i) {
+    if (data.ticks[i]) {
+      if (!confirm('Bỏ dấu ✅ ô này?')) return;
+      delete data.ticks[i];
+    } else {
+      const d = new Date();
+      data.ticks[i] = d.getDate() + '/' + (d.getMonth() + 1);
+    }
+    save();
+    render();
+  }
+
+  function render() {
+    let count = 0;
+    cells.forEach((button, i) => {
+      const date = data.ticks[i];
+      if (date) count++;
+      button.classList.toggle('on', Boolean(date));
+      button.setAttribute('aria-pressed', Boolean(date));
+      button.children[0].textContent = date ? '✅ ' + k(STEP) : k(STEP);
+      button.children[1].textContent = date || 'ô ' + (i + 1);
+    });
+    const saved = count * STEP;
+    $('saved').textContent = money(saved);
+    $('left').textContent = count === total
+      ? `Đủ ${k(GOAL)} rồi, giỏi quá! 🎉`
+      : `Còn ${money(GOAL - saved)} nữa (${count}/${total} ô)`;
+    $('level').style.transform = `translateY(${(1 - count / total) * 112}px)`;
+  }
+
+  $('note').value = data.note;
+  $('note').oninput = e => { data.note = e.target.value; save(); };
+  $('reset').onclick = () => {
+    if (!confirm('Xoá hết dấu ✅? Ghi chú vẫn giữ lại.')) return;
+    data.ticks = {};
+    save();
+    render();
+  };
+  render();
+</script>
+</body>
+</html>
